@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans overflow-x-hidden antialiased;
+  }
+
+  /* Custom Webkit scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-300 dark:bg-dark-700 rounded-full transition-colors;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-500 dark:bg-brand-600;
+  }
+}
+
+@layer components {
+  /* Premium Glassmorphism Styles */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+  }
+
+  .dark .glass-card {
+    background: rgba(17, 24, 39, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .glass-nav {
+    background: rgba(11, 15, 25, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* Animated gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-600 via-purple-600 to-indigo-500 dark:from-brand-400 dark:via-purple-400 dark:to-indigo-300;
+  }
+
+  .gradient-btn {
+    @apply bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 text-white font-medium shadow-lg hover:shadow-brand-500/25 transition-all duration-300 transform active:scale-95;
+  }
+
+  .gradient-border-glow {
+    position: relative;
+  }
+  .gradient-border-glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(90deg, #6366f1, #a855f7, #6366f1);
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .gradient-border-glow:hover::before {
+    opacity: 0.75;
+  }
+}
+
+/* Background animated glow spots */
+.glow-spot-1 {
+  @apply absolute rounded-full bg-brand-400/20 dark:bg-brand-500/10 blur-[120px] pointer-events-none;
+  width: 500px;
+  height: 500px;
+}
+
+.glow-spot-2 {
+  @apply absolute rounded-full bg-purple-400/20 dark:bg-purple-500/10 blur-[150px] pointer-events-none;
+  width: 600px;
+  height: 600px;
+}
+
+/* Custom styles for typing cursor animation */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.typing-cursor::after {
+  content: '|';
+  animation: blink 0.8s infinite;
+}
