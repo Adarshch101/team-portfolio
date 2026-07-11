@@ -133,8 +133,4 @@ portfolio3/
 
 ---
 
-## Admin Credentials
-To enter the Admin Panel, navigate to **Admin Login** in the navigation bar or go directly to `http://localhost:5173/login`:
 
-- **Email**: `admin@team.com`
-- **Password**: `adminpassword`
